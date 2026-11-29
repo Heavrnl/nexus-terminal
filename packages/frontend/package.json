@@ -74,7 +74,7 @@
       "@types/node": "^20",
       "@vitejs/plugin-vue": "^6.0.10",
       "playwright": "^1.64.1",
-      "typescript": "^5.0.0",
+      "typescript": "^6.0.3",
       "vite": "^6.4.5",
       "vite-plugin-vue-devtools": "^8.2.1",
       "vue-tsc": "^2.2.8"
