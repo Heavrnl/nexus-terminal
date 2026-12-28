@@ -1,6 +1,6 @@
 {
   "name": "nexus-terminal",
-  "version": "0.9.26",
+  "version": "0.9.27",
   "main": "index.js",
   "private": true,
   "engines": {
