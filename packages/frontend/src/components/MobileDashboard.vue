@@ -877,7 +877,7 @@ onMounted(async () => {
           <div class="space-y-1.5">
             <!-- 立即连接 -->
             <button
-              @click="closeActionMenu(); handleConnect(selectedConnForAction)"
+              @click="handleConnect(selectedConnForAction); closeActionMenu()"
               class="w-full p-3 rounded-xl bg-primary text-primary-foreground font-bold text-xs flex items-center justify-center gap-2 active:scale-[0.99] transition shadow-sm"
             >
               <i class="fas fa-bolt"></i>
@@ -886,7 +886,7 @@ onMounted(async () => {
 
             <!-- 编辑 -->
             <button
-              @click="closeActionMenu(); openEditConnection(selectedConnForAction)"
+              @click="openEditConnection(selectedConnForAction); closeActionMenu()"
               class="w-full p-2.5 rounded-xl bg-card border border-border text-foreground font-medium text-xs flex items-center justify-center gap-2 active:bg-muted transition"
             >
               <i class="fas fa-pencil text-muted-foreground"></i>
