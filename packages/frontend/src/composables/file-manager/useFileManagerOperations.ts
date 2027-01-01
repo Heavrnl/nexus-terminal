@@ -283,18 +283,9 @@ export function useFileManagerOperations(options: FileManagerOperationsOptions) 
       .then(async response => {
         if (response.ok) {
           const blob = await response.blob();
-          const contentDisposition = response.headers.get('content-disposition');
-          let filename = `${item.filename}.zip`;
-          if (contentDisposition) {
-            const filenameMatch = contentDisposition.match(/filename="?(.+)"?/i);
-            if (filenameMatch && filenameMatch.length > 1) {
-              filename = filenameMatch[1];
-            }
-          }
-
           const link = document.createElement('a');
           link.href = URL.createObjectURL(blob);
-          const safeZipFilename = filename.replace(/"/g, '');
+          const safeZipFilename = `${item.filename}.zip`.replace(/"/g, '');
           link.setAttribute('download', safeZipFilename);
           document.body.appendChild(link);
           link.click();
