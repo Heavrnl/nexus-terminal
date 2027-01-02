@@ -102,7 +102,7 @@ export const downloadFile = async (req: Request, res: Response): Promise<void> =
             }
 
             // 设置响应头
-            res.setHeader('Content-Disposition', `attachment; filename="${encodeURIComponent(path.basename(remotePath))}"`);
+            res.attachment(path.basename(remotePath));
             res.setHeader('Content-Type', 'application/octet-stream');
             if (item && item.attrs.size) {
                 res.setHeader('Content-Length', item.attrs.size.toString());
@@ -153,7 +153,7 @@ export const downloadFile = async (req: Request, res: Response): Promise<void> =
         }
 
         // 设置响应头
-        res.setHeader('Content-Disposition', `attachment; filename="${encodeURIComponent(path.basename(remotePath))}"`); // 建议浏览器下载的文件名
+        res.attachment(path.basename(remotePath)); // 建议浏览器下载的文件名
         res.setHeader('Content-Type', 'application/octet-stream'); // 通用二进制类型
         if (stats.size) {
             res.setHeader('Content-Length', stats.size.toString());
@@ -271,7 +271,8 @@ export const downloadDirectory = async (req: Request, res: Response): Promise<vo
         const archiveName = `${baseName}.zip`; // 拼接 .zip 后缀
         // --- 结束修正 ---
         res.setHeader('Content-Type', 'application/zip');
-        res.setHeader('Content-Disposition', `attachment; filename="${archiveName}"`); // 使用修正后的名称
+        // 中文等非 Latin-1 字符直接写入响应头会抛出 ERR_INVALID_CHAR，由 attachment() 负责编码 (filename*)
+        res.attachment(archiveName);
 
         // 3. 创建 Archiver 实例
         const archive = archiver.create('zip', {
