@@ -1,6 +1,6 @@
 {
    "name": "@nexus-terminal/backend",
-   "version": "0.9.27",
+   "version": "0.9.28",
    "private": true,
    "main": "dist/index.js",
    "scripts": {
